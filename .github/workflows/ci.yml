@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: lint · types · unit (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run coverage
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 22
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 7
+
+  contracts:
+    name: contracts · forge + slither
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Build, test, gas snapshot
+        working-directory: contracts
+        run: |
+          forge build --sizes
+          forge test -vv
+          forge snapshot --check
+      - name: Coverage
+        working-directory: contracts
+        run: forge coverage --report summary --no-match-coverage "(script|test)/"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Slither (fails on medium or high, see slither.config.json)
+        working-directory: contracts
+        run: |
+          pip install slither-analyzer==0.11.6 solc-select
+          solc-select install 0.8.24 && solc-select use 0.8.24
+          slither . --config-file slither.config.json
+
+  anvil:
+    name: indexer against a real anvil
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: npm run contracts:build
+      - run: npm run test:anvil
+
+  e2e:
+    name: dashboard e2e (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
+  docker:
+    name: docker images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - run: docker compose build

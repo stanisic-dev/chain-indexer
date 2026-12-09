@@ -1,0 +1,36 @@
+name: Bug report
+description: Something indexes, serves or draws the wrong thing.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Chain, RPC (public or local), block range, config, commands.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part
+      options: [indexer, api, dashboard, contracts, docker / devnet, docs]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The indexer logs JSON lines; paste the relevant ones. Remove any RPC keys first.
+      render: text
