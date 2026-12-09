@@ -1079,3 +1079,13 @@ table.tbl {
 .rv-controls {
   margin-bottom: 6px;
 }
+
+.feed .feed-note {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  background: none;
+  border: 1px dashed var(--line);
+}

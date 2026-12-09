@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { autoInterval, bubbleData, candles, holders, summarize, traders, whales } from "./derive.js";
-import { ago, intervalLabel, money, pct, price, priceShort, short, utc } from "./format.js";
+import { ago, intervalLabel, money, pct, price, priceShort, short, span, utc } from "./format.js";
 import { layoutBubbles, radius } from "./layout.js";
 import { LiveSource } from "./live.js";
 import type { SnapshotFile } from "./model.js";
@@ -59,6 +59,11 @@ describe("snapshot", () => {
     const w = whales(d, 0.03, 10);
     expect(w.items.length).toBeLessThanOrEqual(10);
     expect(w.items.every((x) => x.quote >= w.threshold)).toBe(true);
+    expect(w.widened).toBe(false);
+    const young = { ...d, swaps: d.swaps.slice(0, 20) };
+    const y = whales(young, 0.01, 40, 8);
+    expect(y.widened).toBe(true);
+    expect(y.items.length).toBeGreaterThanOrEqual(8);
     expect(traders(d, 5).length).toBe(5);
     const g = bubbleData(d, 30, 6);
     const ids = new Set(g.nodes.map((n) => n.id));
@@ -103,6 +108,10 @@ describe("format", () => {
     expect(intervalLabel(14_400)).toBe("4h");
     expect(priceShort(1559.69)).toBe("1,560");
     expect(priceShort(2.5)).toBe("2.5000");
+    expect(span(0.005)).toBe("18 s");
+    expect(span(0.3)).toBe("18 min");
+    expect(span(5.24)).toBe("5.2 h");
+    expect(span(119.4)).toBe("119 h");
   });
 });
 

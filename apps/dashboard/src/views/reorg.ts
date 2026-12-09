@@ -116,10 +116,10 @@ export class ReorgView {
     if (!box) return;
     box.hidden = items === null;
     if (items === null) return;
-    box.innerHTML = `${panelHead("Reorgs handled by the running indexer", icon.rollback)}
+    box.innerHTML = `${panelHead("Live reorg log", icon.rollback)}
       ${
         items.length
-          ? `<div class="table-scroll"><table class="tbl"><thead><tr><th>#</th><th>Detected</th><th>Old head</th><th>Common ancestor</th><th>Depth</th></tr></thead><tbody>${items
+          ? `<div class="table-scroll"><table class="tbl"><thead><tr><th><span class="th">${icon.rollback}#</span></th><th><span class="th">${icon.live}Detected</span></th><th><span class="th">${icon.server}Old head</span></th><th><span class="th">${icon.check}Common ancestor</span></th><th><span class="th">${icon.fork}Depth</span></th></tr></thead><tbody>${items
               .map(
                 (r) =>
                   `<tr><td>${r.id ?? ""}</td><td>${esc(ago(r.detected_at))}</td><td>${r.old_head}</td><td>${r.ancestor}</td><td>${r.depth}</td></tr>`,

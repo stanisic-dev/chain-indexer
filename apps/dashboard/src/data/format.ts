@@ -36,3 +36,10 @@ export function intervalLabel(sec: number): string {
 export function priceShort(p: number): string {
   return Number.isFinite(p) && p >= 1000 ? Math.round(p).toLocaleString("en-US") : price(p);
 }
+
+/** A duration in hours, readable at any scale: "42 s", "18 min", "5.2 h", "119 h". */
+export function span(hours: number): string {
+  if (hours < 1 / 60) return `${Math.round(hours * 3600)} s`;
+  if (hours < 1) return `${Math.round(hours * 60)} min`;
+  return hours < 10 ? `${hours.toFixed(1)} h` : `${Math.round(hours)} h`;
+}

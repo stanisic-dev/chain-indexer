@@ -71,9 +71,16 @@ export function holders(d: TokenData) {
   return { ranked, distribution: holderDistribution(ranked) };
 }
 
-export function whales(d: TokenData, topShare: number, limit = 40) {
-  const threshold = volumePercentile(d.swaps, 1 - topShare);
-  return { threshold, items: whaleFeed(d.swaps, threshold, limit) };
+/**
+ * Swaps in the top `topShare` by quote volume. A young pool (the local demo) has few swaps, so the threshold is
+ * lowered until at least `minItems` show, and the feed says so.
+ */
+export function whales(d: TokenData, topShare: number, limit = 40, minItems = 8) {
+  const pct = volumePercentile(d.swaps, 1 - topShare);
+  const sorted = d.swaps.map((s) => s.quote_volume).sort((a, b) => b - a);
+  const floor = sorted[Math.min(minItems, sorted.length) - 1] ?? 0;
+  const threshold = Math.min(pct, floor);
+  return { threshold, widened: threshold < pct, items: whaleFeed(d.swaps, threshold, limit) };
 }
 
 export const traders = (d: TokenData, limit = 12) => topTraders(d.swaps, limit);

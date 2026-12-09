@@ -1,6 +1,6 @@
 import { compact, topTraders } from "@chain-indexer/core/analytics";
 import { autoInterval, bubbleData, candles, holders, summarize, traders, whales } from "../data/derive.js";
-import { ago, intervalLabel, money, pct, price, priceShort, short } from "../data/format.js";
+import { ago, intervalLabel, money, pct, price, priceShort, short, span } from "../data/format.js";
 import type { TokenData } from "../data/model.js";
 import { icon } from "../icons.js";
 import { esc, h, openModal, panelHead } from "../ui.js";
@@ -131,7 +131,7 @@ export class TokenView {
     const cs = candles(d, this.interval);
     this.chart!.set(cs, q);
     this.el.querySelector("#candle-note")!.textContent =
-      `${cs.length} candles of ${intervalLabel(this.interval)}, built from ${s.swaps.toLocaleString("en-US")} decoded Swap events over ${s.hours.toFixed(0)} h. Prices are ${q} per ${d.base.symbol}; volume bars are ${q}.`;
+      `${cs.length} ${cs.length === 1 ? "candle" : "candles"} of ${intervalLabel(this.interval)}, built from ${s.swaps.toLocaleString("en-US")} decoded Swap events over ${span(s.hours)}. Prices are ${q} per ${d.base.symbol}; volume bars are ${q}.`;
 
     // Whales.
     this.el
@@ -152,7 +152,10 @@ export class TokenView {
           ${explorer && x.tx_hash.length > 4 ? `<a class="hide-sm" href="${esc(explorer)}/tx/${esc(x.tx_hash)}" target="_blank" rel="noopener" aria-label="Open transaction">${icon.external}</a>` : ""}</div>
         </li>`,
           )
-          .join("")
+          .join("") +
+        (w.widened
+          ? `<li class="feed-note">${icon.info}<span>Few swaps so far: showing every swap of at least ${compact(w.threshold)} ${esc(q)}.</span></li>`
+          : "")
       : `<li class="empty">${icon.info}<span>No swaps above the threshold yet.</span></li>`;
 
     // Bubble map.
