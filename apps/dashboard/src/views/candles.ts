@@ -111,6 +111,8 @@ export class CandleChart {
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     const ticks = 5;
+    // The last-price tag sits on the axis; axis labels it would cover are skipped.
+    const tagY = cs.length ? y(cs[cs.length - 1]!.c) : -100;
     for (let i = 0; i <= ticks; i++) {
       const p = lo + ((hi - lo) * i) / ticks;
       const yy = Math.round(y(p)) + 0.5;
@@ -118,7 +120,7 @@ export class CandleChart {
       ctx.moveTo(g.padL, yy);
       ctx.lineTo(w - g.padR, yy);
       ctx.stroke();
-      ctx.fillText(price(p), w - g.padR + 8, yy);
+      if (Math.abs(yy - tagY) > 14) ctx.fillText(price(p), w - g.padR + 8, yy);
     }
     // Time axis: ~5 labels.
     ctx.textAlign = "center";

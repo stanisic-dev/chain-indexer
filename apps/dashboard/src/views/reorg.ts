@@ -72,6 +72,7 @@ export class ReorgView {
           <span><i style="background:var(--buy)"></i>just written</span>
           <span><i style="background:var(--accent2)"></i>indexer cursor</span>
         </div>
+        <p class="panel-note">Each block shows its number and the first four hex digits of its hash. The indexer keeps a window of recent hashes, so it can tell that block 66 on the node is no longer the block 66 it stored.</p>
       </section>
       <section class="panel span-4" aria-label="Current step">
         ${panelHead("What the indexer did", icon.info)}
