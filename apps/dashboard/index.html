@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>chain-indexer · token dashboard</title>
+    <meta name="description" content="Token dashboard on top of a reorg-safe EVM indexer: candles from swaps, holder distribution, whale feed, address bubble map and a reorg visualiser." />
+    <meta name="theme-color" content="#0b0f17" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        const t = localStorage.getItem("ci-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        else if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="brand"><span id="logo"></span><span class="brand-name">chain-indexer</span></div>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button role="tab" class="tab" data-view="token" aria-selected="true"></button>
+        <button role="tab" class="tab" data-view="reorg" aria-selected="false"></button>
+      </nav>
+      <div class="top-actions">
+        <div class="seg" id="source" role="group" aria-label="Data source"></div>
+        <button class="icon-btn" id="theme" type="button" aria-label="Toggle theme"></button>
+        <a class="icon-btn" id="repo" href="https://github.com/stanisic-dev/chain-indexer" target="_blank" rel="noopener" aria-label="Source on GitHub"></a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <div id="toasts" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
