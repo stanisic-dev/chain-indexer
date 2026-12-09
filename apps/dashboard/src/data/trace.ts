@@ -25,7 +25,12 @@ export interface Trace {
   frames: TraceFrame[];
 }
 
-export type Cell = { n: number; h: string; state: "canon" | "orphan" | "stale" | "fresh" | "empty-slot"; cursor: boolean };
+export type Cell = {
+  n: number;
+  h: string;
+  state: "canon" | "orphan" | "stale" | "fresh" | "empty-slot";
+  cursor: boolean;
+};
 
 /** Lays one frame out as three lanes over the same block numbers: node, orphaned branch, indexer store. */
 export function lanes(f: TraceFrame, columns: number, prev?: TraceFrame) {

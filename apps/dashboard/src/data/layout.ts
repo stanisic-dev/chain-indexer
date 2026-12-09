@@ -25,7 +25,12 @@ export function layoutBubbles(
   const scale = area > 0 ? Math.min(2.5, Math.max(0.5, Math.sqrt((fill * width * height) / area))) : 1;
   const out: LayoutNode[] = nodes.map((n, i) => {
     const rad = Math.sqrt((i + 0.5) / Math.max(1, nodes.length)) * 0.42;
-    return { id: n.id, r: n.r * scale, x: cx + Math.cos(i * golden) * rad * width, y: cy + Math.sin(i * golden) * rad * height };
+    return {
+      id: n.id,
+      r: n.r * scale,
+      x: cx + Math.cos(i * golden) * rad * width,
+      y: cy + Math.sin(i * golden) * rad * height,
+    };
   });
   // Gravity follows the box's aspect ratio, so a wide box gets a wide cloud instead of a circle in the middle.
   const gx = 0.012 * Math.min(1, (height / width) ** 2);

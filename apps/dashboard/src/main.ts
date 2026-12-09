@@ -43,7 +43,8 @@ for (const [k, label, ico] of [
   const b = h("button", "", `${ico}<span>${label}</span>`);
   b.type = "button";
   b.dataset.source = k;
-  b.title = k === "snapshot" ? "Pre-indexed public Base pool (static JSON)" : `Running API at ${apiBase} (docker compose up)`;
+  b.title =
+    k === "snapshot" ? "Pre-indexed public Base pool (static JSON)" : `Running API at ${apiBase} (docker compose up)`;
   b.addEventListener("click", () => setSource(k));
   sourceSeg.append(b);
 }
@@ -80,7 +81,9 @@ function chrome() {
     t.setAttribute("aria-selected", String(on));
     t.tabIndex = on ? 0 : -1;
   });
-  sourceSeg.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.source === state.source)));
+  sourceSeg
+    .querySelectorAll<HTMLButtonElement>("button")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.source === state.source)));
 }
 
 function loading(text: string) {

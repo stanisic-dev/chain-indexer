@@ -178,9 +178,11 @@ export class ReorgView {
     this.el.querySelector<HTMLButtonElement>("#rv-prev")!.disabled = this.i === 0;
     this.el.querySelector<HTMLButtonElement>("#rv-next")!.disabled = this.i === t.frames.length - 1;
     this.drawPlay();
-    this.el.querySelector("#rv-now")!.innerHTML = `<div class="rv-now k-${f.kind}"><span class="chip-ico">${KIND_ICON[f.kind]}</span><div><div class="t">${esc(f.title)}</div><div class="d">${esc(f.detail)}</div></div></div>`;
+    this.el.querySelector("#rv-now")!.innerHTML =
+      `<div class="rv-now k-${f.kind}"><span class="chip-ico">${KIND_ICON[f.kind]}</span><div><div class="t">${esc(f.title)}</div><div class="d">${esc(f.detail)}</div></div></div>`;
     const head = f.chain.at(-1);
-    const kpi = (ico: string, k: string, v: string) => `<div class="stat"><span class="chip-ico">${ico}</span><div style="min-width:0"><div class="k">${esc(k)}</div><div class="v">${v}</div></div></div>`;
+    const kpi = (ico: string, k: string, v: string) =>
+      `<div class="stat"><span class="chip-ico">${ico}</span><div style="min-width:0"><div class="k">${esc(k)}</div><div class="v">${v}</div></div></div>`;
     this.el.querySelector("#rv-kpis")!.innerHTML =
       kpi(icon.server, "Node head", head ? String(head.n) : "—") +
       kpi(icon.database, "Indexer cursor", f.cursor === null ? "not started" : String(f.cursor)) +

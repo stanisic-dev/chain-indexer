@@ -2,7 +2,10 @@ import { icon } from "./icons.js";
 
 /** Escapes text for safe interpolation into HTML templates. */
 export function esc(s: unknown): string {
-  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+  return String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
+  );
 }
 
 export function h<K extends keyof HTMLElementTagNameMap>(tag: K, cls = "", html = ""): HTMLElementTagNameMap[K] {
@@ -32,7 +35,11 @@ export function openModal(title: string, titleIcon: string, body: HTMLElement): 
   modal.setAttribute("role", "dialog");
   modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-label", title);
-  const head = h("header", "", `<h3>${titleIcon}<span class="addr">${esc(title)}</span></h3><span style="flex:1"></span>`);
+  const head = h(
+    "header",
+    "",
+    `<h3>${titleIcon}<span class="addr">${esc(title)}</span></h3><span style="flex:1"></span>`,
+  );
   const close = h("button", "icon-btn", icon.close);
   close.type = "button";
   close.setAttribute("aria-label", "Close");

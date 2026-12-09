@@ -23,7 +23,8 @@ export interface Summary {
 }
 
 export function summarize(swaps: readonly SwapRow[]): Summary {
-  if (swaps.length === 0) return { last: 0, first: 0, change: 0, high: 0, low: 0, volume: 0, swaps: 0, traders: 0, hours: 0 };
+  if (swaps.length === 0)
+    return { last: 0, first: 0, change: 0, high: 0, low: 0, volume: 0, swaps: 0, traders: 0, hours: 0 };
   let high = -Infinity;
   let low = Infinity;
   let volume = 0;
@@ -37,14 +38,27 @@ export function summarize(swaps: readonly SwapRow[]): Summary {
   const first = swaps[0]!.price;
   const last = swaps[swaps.length - 1]!.price;
   const hours = (swaps[swaps.length - 1]!.timestamp - swaps[0]!.timestamp) / 3600;
-  return { last, first, change: first ? last / first - 1 : 0, high, low, volume, swaps: swaps.length, traders: traders.size, hours };
+  return {
+    last,
+    first,
+    change: first ? last / first - 1 : 0,
+    high,
+    low,
+    volume,
+    swaps: swaps.length,
+    traders: traders.size,
+    hours,
+  };
 }
 
 /** Picks the candle interval that gives roughly `target` candles over the data's time span. */
 export function autoInterval(swaps: readonly SwapRow[], options: readonly number[], target = 90): number {
   if (swaps.length < 2) return options[0]!;
   const span = swaps[swaps.length - 1]!.timestamp - swaps[0]!.timestamp;
-  return options.reduce((best, o) => (Math.abs(span / o - target) < Math.abs(span / best - target) ? o : best), options[0]!);
+  return options.reduce(
+    (best, o) => (Math.abs(span / o - target) < Math.abs(span / best - target) ? o : best),
+    options[0]!,
+  );
 }
 
 export function candles(d: TokenData, interval: number): Candle[] {
@@ -97,7 +111,9 @@ export function bubbleData(d: TokenData, maxTraders = 48, maxRouters = 8): { nod
   const routers = [...routerVol.entries()].sort((a, b) => b[1] - a[1]).slice(0, maxRouters);
   const routerSet = new Set(routers.map(([r]) => r));
   const nodes: GraphNode[] = [
-    ...t.filter((x) => !routerSet.has(x.address)).map((x) => ({ id: x.address, kind: "trader" as const, volume: x.volume, net: x.netBase, trades: x.trades })),
+    ...t
+      .filter((x) => !routerSet.has(x.address))
+      .map((x) => ({ id: x.address, kind: "trader" as const, volume: x.volume, net: x.netBase, trades: x.trades })),
     ...routers.map(([id, volume]) => ({ id, kind: "router" as const, volume, net: 0, trades: 0 })),
   ];
   const ids = new Set(nodes.map((n) => n.id));

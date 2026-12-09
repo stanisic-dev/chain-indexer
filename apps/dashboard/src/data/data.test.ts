@@ -20,7 +20,9 @@ describe("snapshot", () => {
     for (let i = 1; i < d.swaps.length; i++) {
       const a = d.swaps[i - 1]!;
       const b = d.swaps[i]!;
-      expect(a.block_number < b.block_number || (a.block_number === b.block_number && a.log_index < b.log_index)).toBe(true);
+      expect(a.block_number < b.block_number || (a.block_number === b.block_number && a.log_index < b.log_index)).toBe(
+        true,
+      );
     }
     expect(d.swaps.every((s) => /^0x[0-9a-f]{40}$/.test(s.trader))).toBe(true);
   });
@@ -138,7 +140,14 @@ describe("live source", () => {
       token0: { address: "0x00000000000000000000000000000000000000b0", symbol: "DEMO", decimals: 18 },
       token1: { address: "0x00000000000000000000000000000000000000b1", symbol: "dUSD", decimals: 6 },
     };
-    const swap = (n: number) => ({ block_number: n, log_index: 0, trader: "0x01", price: 2, quote_volume: 1, timestamp: n });
+    const swap = (n: number) => ({
+      block_number: n,
+      log_index: 0,
+      trader: "0x01",
+      price: 2,
+      quote_volume: 1,
+      timestamp: n,
+    });
     const routes: Record<string, unknown> = {
       "/api/v1/status": { cursor: 9, lastReorg: { id: 2 } },
       "/api/v1/pools": [pool],

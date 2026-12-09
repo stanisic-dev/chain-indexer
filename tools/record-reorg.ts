@@ -62,7 +62,12 @@ try {
   const indexUntilIdle = async (kind: "index" | "reindex") => {
     for (;;) {
       const r = await ix.step();
-      if (r.kind === "indexed") await frame(kind, r.from === r.to ? `Indexed block ${r.from}` : `Indexed blocks ${r.from}–${r.to}`, `${r.logs} logs decoded into ${r.rows} rows; window headers stored; cursor → ${r.to}.`);
+      if (r.kind === "indexed")
+        await frame(
+          kind,
+          r.from === r.to ? `Indexed block ${r.from}` : `Indexed blocks ${r.from}–${r.to}`,
+          `${r.logs} logs decoded into ${r.rows} rows; window headers stored; cursor → ${r.to}.`,
+        );
       if (r.kind === "idle") return;
     }
   };
@@ -81,34 +86,70 @@ try {
     const newHead = await rpc.blockNumber();
     await frame(
       "fork",
-      how === "reorg" ? `Node switched branch: last ${depth} blocks replaced` : `Node reverted ${depth} blocks and mined a longer branch`,
+      how === "reorg"
+        ? `Node switched branch: last ${depth} blocks replaced`
+        : `Node reverted ${depth} blocks and mined a longer branch`,
       `The blocks the indexer stored above ${head - depth} are now orphaned. New head ${newHead}.`,
     );
     const stored = await store.headers(64);
-    const canon = new Map((await rpc.headers(stored.filter((x) => x.number <= newHead).map((x) => x.number))).map((x) => [x.number, x.hash]));
+    const canon = new Map(
+      (await rpc.headers(stored.filter((x) => x.number <= newHead).map((x) => x.number))).map((x) => [
+        x.number,
+        x.hash,
+      ]),
+    );
     const stale = stored.filter((x) => canon.get(x.number) !== x.hash).map((x) => x.number);
-    await frame("detect", "Tip hash mismatch detected", `Stored hash of block ${Math.max(...stale)} differs from the node. Walking back through the ${stored.length}-block ancestry window.`, { stale });
+    await frame(
+      "detect",
+      "Tip hash mismatch detected",
+      `Stored hash of block ${Math.max(...stale)} differs from the node. Walking back through the ${stored.length}-block ancestry window.`,
+      { stale },
+    );
     const r = await ix.step();
     if (r.kind !== "reorg") throw new Error(`expected a reorg, got ${r.kind}`);
-    await frame("rollback", `Rolled back to common ancestor ${r.ancestor}`, `Deleted every row above block ${r.ancestor} in one transaction (depth ${r.depth}); reorg recorded.`, { ancestor: r.ancestor });
+    await frame(
+      "rollback",
+      `Rolled back to common ancestor ${r.ancestor}`,
+      `Deleted every row above block ${r.ancestor} in one transaction (depth ${r.depth}); reorg recorded.`,
+      { ancestor: r.ancestor },
+    );
     await indexUntilIdle("reindex");
     orphan = [];
   };
 
-  await frame("mine", "Chain is ahead of the indexer", `Contracts deployed and a few trades mined. The indexer starts at block ${deployedAt - 4}.`);
+  await frame(
+    "mine",
+    "Chain is ahead of the indexer",
+    `Contracts deployed and a few trades mined. The indexer starts at block ${deployedAt - 4}.`,
+  );
   await indexUntilIdle("index");
-  await frame("idle", "Caught up with the head", "Idle: the cursor equals the head. Every stored row sits on a canonical block.");
+  await frame(
+    "idle",
+    "Caught up with the head",
+    "Idle: the cursor equals the head. Every stored row sits on a canonical block.",
+  );
   for (let i = 0; i < 3; i++) await scenario.tick();
   await indexUntilIdle("index");
   await fork("reorg", 3, 1);
-  await frame("idle", "Consistent again", "Rows on the orphaned branch are gone; the new branch is indexed. Same result as a fresh re-index.");
+  await frame(
+    "idle",
+    "Consistent again",
+    "Rows on the orphaned branch are gone; the new branch is indexed. Same result as a fresh re-index.",
+  );
   saved.snap = await scenario.snapshot();
   for (let i = 0; i < 2; i++) await scenario.tick();
   await indexUntilIdle("index");
   await fork("revert", 2, 2);
-  await frame("idle", "Consistent again", "Two forks handled: one same-length branch swap and one longer replacement branch.");
+  await frame(
+    "idle",
+    "Consistent again",
+    "Two forks handled: one same-length branch swap and one longer replacement branch.",
+  );
 
-  writeFileSync("apps/dashboard/public/data/reorg-trace.json", JSON.stringify({ version: 1, recordedAt: new Date().toISOString(), anvil: true, frames }));
+  writeFileSync(
+    "apps/dashboard/public/data/reorg-trace.json",
+    JSON.stringify({ version: 1, recordedAt: new Date().toISOString(), anvil: true, frames }),
+  );
   console.log(`wrote ${frames.length} frames`);
 } finally {
   await anvil.stop();

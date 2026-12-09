@@ -38,7 +38,9 @@ const head = await rpc.blockNumber();
 const [h0, h1] = await rpc.headers([head - 100_000, head]);
 const blockTime = (h1!.timestamp - h0!.timestamp) / 100_000;
 const end = Number((await store.getState("snapshot_end")) ?? head - CONFIRMATIONS);
-const start = Number((await store.getState("snapshot_start")) ?? end - Math.round((Number(a.days) * 86_400) / blockTime));
+const start = Number(
+  (await store.getState("snapshot_start")) ?? end - Math.round((Number(a.days) * 86_400) / blockTime),
+);
 await store.setState("snapshot_start", String(start));
 await store.setState("snapshot_end", String(end));
 console.log(`indexing ${POOL} blocks ${start}…${end} (${end - start + 1} blocks)`);
@@ -56,7 +58,9 @@ const t0 = Date.now();
 await ix.backfill((r) => {
   if (r.kind === "indexed") {
     const pct = (((r.to - start) / (end - start)) * 100).toFixed(1);
-    console.log(`${pct}% block ${r.to} swaps+${r.rows} rpc=${metrics.get("rpc_requests_total")} ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    console.log(
+      `${pct}% block ${r.to} swaps+${r.rows} rpc=${metrics.get("rpc_requests_total")} ${((Date.now() - t0) / 1000).toFixed(0)}s`,
+    );
   }
 });
 
@@ -68,13 +72,25 @@ const quoteTok = pool.base === 0 ? pool.token1 : pool.token0;
 // Most active traders by quote volume → read their base-token balance at the end block.
 const vol = new Map<Hex, number>();
 for (const s of swaps) vol.set(s.trader, (vol.get(s.trader) ?? 0) + s.quote_volume);
-const top = [...vol.entries()].sort((x, y) => y[1] - x[1]).slice(0, Number(a.holders)).map(([k]) => k);
+const top = [...vol.entries()]
+  .sort((x, y) => y[1] - x[1])
+  .slice(0, Number(a.holders))
+  .map(([k]) => k);
 const calls = top.map((addr) => ({
   method: "eth_call",
-  params: [{ to: baseTok.address, data: encodeFunctionData({ abi: META_ABI, functionName: "balanceOf", args: [addr] }) }, `0x${end.toString(16)}`],
+  params: [
+    { to: baseTok.address, data: encodeFunctionData({ abi: META_ABI, functionName: "balanceOf", args: [addr] }) },
+    `0x${end.toString(16)}`,
+  ],
 }));
 const raw = await rpc.batch<Hex>(calls);
-const balances = top.map((addr, i) => [addr, (decodeFunctionResult({ abi: META_ABI, functionName: "balanceOf", data: raw[i]! }) as bigint).toString()] as const);
+const balances = top.map(
+  (addr, i) =>
+    [
+      addr,
+      (decodeFunctionResult({ abi: META_ABI, functionName: "balanceOf", data: raw[i]! }) as bigint).toString(),
+    ] as const,
+);
 
 // Intern addresses so the file stays small.
 const index = new Map<string, number>();
@@ -113,10 +129,16 @@ const snapshot = {
   // Balances of the most active traders, read with eth_call at `toBlock`.
   holders: balances.map(([addrx, bal]) => [id(addrx), bal]),
   addresses: addrs,
-  stats: { rpcRequests: metrics.get("rpc_requests_total"), rpcRetries: metrics.get("rpc_retries_total"), seconds: Math.round((Date.now() - t0) / 1000) },
+  stats: {
+    rpcRequests: metrics.get("rpc_requests_total"),
+    rpcRetries: metrics.get("rpc_retries_total"),
+    seconds: Math.round((Date.now() - t0) / 1000),
+  },
 };
 mkdirSync(a.out!.split("/").slice(0, -1).join("/"), { recursive: true });
 const json = JSON.stringify(snapshot);
 writeFileSync(a.out!, json);
-console.log(`wrote ${a.out} — ${swaps.length} swaps, ${balances.length} balances, ${(json.length / 1e6).toFixed(2)} MB`);
+console.log(
+  `wrote ${a.out} — ${swaps.length} swaps, ${balances.length} balances, ${(json.length / 1e6).toFixed(2)} MB`,
+);
 await store.close();

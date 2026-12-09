@@ -89,7 +89,9 @@ export class TokenView {
       ws.append(b);
     }
     this.chart = new CandleChart(this.el.querySelector("#candles")!, this.el.querySelector("#candle-tip")!, "");
-    this.bubbles = new BubbleMap(this.el.querySelector("#bubbles")!, this.el.querySelector("#bubble-tip")!, (a) => this.showAddress(a));
+    this.bubbles = new BubbleMap(this.el.querySelector("#bubbles")!, this.el.querySelector("#bubble-tip")!, (a) =>
+      this.showAddress(a),
+    );
     this.el.addEventListener("click", (e) => {
       const t = (e.target as HTMLElement).closest<HTMLElement>("[data-addr]");
       if (t) this.showAddress(t.dataset.addr!);
@@ -123,14 +125,18 @@ export class TokenView {
       </div>`;
 
     // Candles.
-    this.el.querySelectorAll<HTMLButtonElement>("#intervals button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.iv) === this.interval)));
+    this.el
+      .querySelectorAll<HTMLButtonElement>("#intervals button")
+      .forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.iv) === this.interval)));
     const cs = candles(d, this.interval);
     this.chart!.set(cs, q);
     this.el.querySelector("#candle-note")!.textContent =
       `${cs.length} candles of ${intervalLabel(this.interval)}, built from ${s.swaps.toLocaleString("en-US")} decoded Swap events over ${s.hours.toFixed(0)} h. Prices are ${q} per ${d.base.symbol}; volume bars are ${q}.`;
 
     // Whales.
-    this.el.querySelectorAll<HTMLButtonElement>("#whale-seg button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === this.whaleShare)));
+    this.el
+      .querySelectorAll<HTMLButtonElement>("#whale-seg button")
+      .forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.v) === this.whaleShare)));
     const w = whales(d, this.whaleShare, 40);
     const explorer = d.chain.explorer;
     this.el.querySelector("#whales")!.innerHTML = w.items.length
@@ -159,7 +165,8 @@ export class TokenView {
     this.el.querySelector("#dist")!.innerHTML = hs.distribution.length
       ? hs.distribution
           .map(
-            (b) => `<div class="bar-row"><span class="label">${esc(b.label)}</span><div class="bar" title="${(b.share * 100).toFixed(1)}% of the listed balance"><i style="width:${((b.share / maxShare) * 100).toFixed(1)}%"></i></div><span class="val num">${b.holders} · ${(b.share * 100).toFixed(1)}%</span></div>`,
+            (b) =>
+              `<div class="bar-row"><span class="label">${esc(b.label)}</span><div class="bar" title="${(b.share * 100).toFixed(1)}% of the listed balance"><i style="width:${((b.share / maxShare) * 100).toFixed(1)}%"></i></div><span class="val num">${b.holders} · ${(b.share * 100).toFixed(1)}%</span></div>`,
           )
           .join("")
       : `<div class="empty">${icon.info}<span>No positive balances yet.</span></div>`;
@@ -167,11 +174,13 @@ export class TokenView {
     const maxTop = Math.max(0.0001, top[0]?.share ?? 0);
     this.el.querySelector("#top-holders")!.innerHTML = top
       .map(
-        (x) => `<div class="bar-row"><button class="linkish" data-addr="${esc(x.address)}">${esc(x.address.slice(0, 6))}</button><div class="bar"><i style="width:${((x.share / maxTop) * 100).toFixed(1)}%"></i></div><span class="val num">${compact(x.units)} ${esc(d.base.symbol)}</span></div>`,
+        (x) =>
+          `<div class="bar-row"><button class="linkish" data-addr="${esc(x.address)}">${esc(x.address.slice(0, 6))}</button><div class="bar"><i style="width:${((x.share / maxTop) * 100).toFixed(1)}%"></i></div><span class="val num">${compact(x.units)} ${esc(d.base.symbol)}</span></div>`,
       )
       .join("");
     const zero = d.holders.length - hs.ranked.length;
-    this.el.querySelector("#holders-note")!.textContent = `${d.holdersNote}.${zero > 0 ? ` ${zero} of them held none at that block (bots and contracts usually end flat).` : ""} Buckets are by order of magnitude of ${d.base.symbol}.`;
+    this.el.querySelector("#holders-note")!.textContent =
+      `${d.holdersNote}.${zero > 0 ? ` ${zero} of them held none at that block (bots and contracts usually end flat).` : ""} Buckets are by order of magnitude of ${d.base.symbol}.`;
 
     // Top traders.
     const tt = traders(d, 12);
@@ -181,7 +190,10 @@ export class TokenView {
         <th class="r"><span class="th">${icon.volume}Volume (${esc(q)})</span></th><th class="r"><span class="th">${icon.token}Net ${esc(d.base.symbol)}</span></th></tr></thead>
       <tbody>${tt
         .map(
-          (t, i) => `<tr><td class="num">${i + 1}</td><td><button class="linkish" data-addr="${esc(t.address)}">${esc(short(t.address))}</button></td>
+          (
+            t,
+            i,
+          ) => `<tr><td class="num">${i + 1}</td><td><button class="linkish" data-addr="${esc(t.address)}">${esc(short(t.address))}</button></td>
           <td class="r num">${t.trades}</td><td class="r num"><span class="up">${t.buys}</span> / <span class="down">${t.sells}</span></td>
           <td class="r num">${compact(t.volume)}</td><td class="r num ${t.netBase >= 0 ? "up" : "down"}">${t.netBase >= 0 ? "+" : "−"}${compact(Math.abs(t.netBase))}</td></tr>`,
         )
@@ -193,7 +205,10 @@ export class TokenView {
     const d = this.data!;
     const a = address.toLowerCase();
     const mine = d.swaps.filter((s) => s.trader === a || s.sender === a || s.recipient === a);
-    const stats = topTraders(mine.filter((s) => s.trader === a), 1)[0];
+    const stats = topTraders(
+      mine.filter((s) => s.trader === a),
+      1,
+    )[0];
     const routed = d.swaps.filter((s) => s.sender === a && s.trader !== a);
     const body = h("div");
     const explorer = d.chain.explorer;
@@ -210,7 +225,9 @@ export class TokenView {
         .slice(-60)
         .reverse()
         .map(
-          (s) => `<li><span class="side ${s.base_amount > 0 ? "buy" : "sell"}">${s.base_amount > 0 ? icon.buy : icon.sell}</span>
+          (
+            s,
+          ) => `<li><span class="side ${s.base_amount > 0 ? "buy" : "sell"}">${s.base_amount > 0 ? icon.buy : icon.sell}</span>
             <div class="main"><div class="l1"><b class="num">${compact(Math.abs(s.base_amount))} ${esc(d.base.symbol)}</b><span class="muted num">@ ${price(s.price)}</span></div>
             <div class="l2"><span>block ${s.block_number.toLocaleString("en-US")}</span><span>${s.trader === a ? "as trader" : "routed"}</span></div></div>
             <div class="right num">${compact(s.quote_volume)} ${esc(d.quote.symbol)}</div></li>`,

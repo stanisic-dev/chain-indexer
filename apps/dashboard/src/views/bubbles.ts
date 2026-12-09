@@ -50,11 +50,15 @@ export class BubbleMap {
   private relayout() {
     const r = this.canvas.getBoundingClientRect();
     if (r.width < 10) return;
-    if (Math.abs(r.width - this.size.w) < 2 && Math.abs(r.height - this.size.h) < 2 && this.placed.length) return this.draw();
+    if (Math.abs(r.width - this.size.w) < 2 && Math.abs(r.height - this.size.h) < 2 && this.placed.length)
+      return this.draw();
     this.size = { w: r.width, h: r.height };
     const maxV = Math.max(1, ...this.nodes.map((n) => n.volume));
     const scale = Math.min(1, Math.sqrt((r.width * r.height) / (900 * 460)));
-    const sized = this.nodes.map((n) => ({ id: n.id, r: radius(n.volume, maxV, 6 * Math.max(0.7, scale), (n.kind === "router" ? 34 : 40) * scale) }));
+    const sized = this.nodes.map((n) => ({
+      id: n.id,
+      r: radius(n.volume, maxV, 6 * Math.max(0.7, scale), (n.kind === "router" ? 34 : 40) * scale),
+    }));
     this.placed = layoutBubbles(sized, this.links, r.width, r.height);
     this.draw();
   }

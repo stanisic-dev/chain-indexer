@@ -16,7 +16,8 @@ const tickMs = Number(env.TICK_MS ?? 1500);
 const reorgEvery = Number(env.REORG_EVERY ?? 40);
 const maxDepth = Number(env.REORG_MAX_DEPTH ?? 4);
 const seed = Number(env.SEED ?? 7);
-const log = (msg: string, data?: Record<string, unknown>) => console.log(JSON.stringify({ t: new Date().toISOString(), msg, ...data }));
+const log = (msg: string, data?: Record<string, unknown>) =>
+  console.log(JSON.stringify({ t: new Date().toISOString(), msg, ...data }));
 
 const c = clients(url);
 for (let i = 0; ; i++) {
