@@ -155,7 +155,8 @@ export class Indexer {
       ...(this.registry.addresses() ? { address: this.registry.addresses()! } : {}),
     });
     this.metrics.inc("logs_seen_total", logs.length);
-    const windowFrom = Math.max(from, head - this.window + 1);
+    // Keep `window + 1` headers: surviving a reorg that replaces `window` blocks needs the header just below them.
+    const windowFrom = Math.max(from, head - this.window);
     const need = new Set<number>();
     for (let b = windowFrom; b <= to; b++) need.add(b);
     for (const l of logs) if (l.blockTimestamp === undefined) need.add(l.blockNumber);
