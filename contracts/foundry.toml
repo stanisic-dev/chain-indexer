@@ -3,18 +3,31 @@ src = "src"
 test = "test"
 script = "script"
 out = "out"
-libs = ["lib", "../node_modules"]
+libs = ["lib"]
 solc_version = "0.8.24"
 evm_version = "cancun"
 optimizer = true
 optimizer_runs = 200
+# OpenZeppelin comes from npm (root node_modules, pinned in package.json). lib/openzeppelin-contracts is a
+# symlink to it, so every import resolves inside the project root: `forge coverage` (solar) rejects
+# sources reached through a `../` path. Remappings are explicit because auto-detection would also map
+# the npm workspace symlink node_modules/@chain-indexer/contracts back onto this folder.
+auto_detect_remappings = false
 remappings = [
-  "@openzeppelin/contracts/=../node_modules/@openzeppelin/contracts/",
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/",
   "forge-std/=lib/forge-std/src/",
 ]
 
+[lint]
+# Timestamps are the whole point of vesting, reward periods and claim deadlines (see SLITHER.md).
+exclude_lints = ["block-timestamp"]
+# Tests warp time on purpose.
+ignore = ["test/**/*.sol", "script/**/*.sol"]
+
 [fuzz]
 runs = 512
+# Fixed seed so `forge snapshot --check` is reproducible (fuzz gas averages depend on the inputs).
+seed = "0x5eed"
 
 [invariant]
 runs = 128
@@ -23,3 +36,6 @@ fail_on_revert = false
 
 [profile.ci.fuzz]
 runs = 2048
+
+[fmt]
+line_length = 120
