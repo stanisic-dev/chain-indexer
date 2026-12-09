@@ -1,0 +1,87 @@
+# Local demo: anvil + seeded trading scenario (with periodic reorgs) + indexer + Postgres + API + dashboard.
+#   docker compose up --build      then open http://localhost:8080
+# Host ports (all bound to 127.0.0.1) can be moved with ANVIL_PORT, API_PORT, METRICS_PORT, DASHBOARD_PORT.
+name: chain-indexer
+
+services:
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:stable
+    entrypoint: ["anvil", "--host", "0.0.0.0", "--chain-id", "31337", "--silent"]
+    ports: ["127.0.0.1:${ANVIL_PORT:-8545}:8545"]
+    healthcheck:
+      test: ["CMD", "cast", "block-number", "--rpc-url", "http://127.0.0.1:8545"]
+      interval: 2s
+      retries: 30
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: indexer
+      POSTGRES_PASSWORD: indexer
+      POSTGRES_DB: indexer
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U indexer -d indexer"]
+      interval: 2s
+      retries: 30
+
+  scenario:
+    build: { context: ., target: app }
+    image: chain-indexer-app
+    command: ["tsx", "packages/devnet/src/bin/scenario.ts"]
+    environment:
+      RPC_URL: http://anvil:8545
+      CONFIG_OUT: /shared/indexer.json
+      TICK_MS: "1500"
+      REORG_EVERY: "30"
+    volumes: ["shared:/shared"]
+    depends_on:
+      anvil: { condition: service_healthy }
+
+  indexer:
+    image: chain-indexer-app
+    command:
+      - sh
+      - -c
+      - until [ -f /shared/indexer.json ]; do sleep 1; done; exec tsx packages/indexer/src/bin/indexer.ts --config /shared/indexer.json
+    environment:
+      DATABASE_URL: postgres://indexer:indexer@postgres:5432/indexer
+      METRICS_PORT: "9464"
+    ports: ["127.0.0.1:${METRICS_PORT:-9464}:9464"]
+    volumes: ["shared:/shared:ro"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:9464/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 3s
+      start_period: 180s
+      retries: 60
+    depends_on:
+      postgres: { condition: service_healthy }
+      scenario: { condition: service_started }
+
+  api:
+    image: chain-indexer-app
+    command: ["tsx", "packages/api/src/bin/api.ts"]
+    environment:
+      DATABASE_URL: postgres://indexer:indexer@postgres:5432/indexer
+      PORT: "8787"
+    ports: ["127.0.0.1:${API_PORT:-8787}:8787"]
+    depends_on:
+      indexer: { condition: service_healthy }
+
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+      args:
+        VITE_DEFAULT_SOURCE: live
+        VITE_API_URL: http://localhost:${API_PORT:-8787}
+    ports: ["127.0.0.1:${DASHBOARD_PORT:-8080}:80"]
+    depends_on: [api]
+
+volumes:
+  shared:

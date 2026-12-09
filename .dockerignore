@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+coverage
+test-results
+playwright-report
+contracts/out
+contracts/cache
+contracts/broadcast
+tools/out
+*.db
+*.db-*
+.git
