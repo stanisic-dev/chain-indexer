@@ -15,6 +15,14 @@ All notable changes to this project are documented here. The format follows
   jobs. Tag-driven releases with notes from this file.
 - Architecture document, six decision records, roadmap, contributing and security policies.
 
+### Fixed
+- A reorg that replaced exactly `reorgWindow` blocks (for example two forks between polls) was refused as too
+  deep: the indexer kept one header too few. It now keeps `reorgWindow + 1`, found by the property test.
+
+### Tests
+- Unit tests for the JSON-RPC client (batching, retries, range splitting), the pool resolver, config, the database
+  adapters, the V2 swap and generic event decoders and the price helpers. Coverage gate passes on a fresh clone.
+
 ## [0.9.0] - 2026-12-09
 
 ### Added

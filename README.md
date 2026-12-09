@@ -127,7 +127,7 @@ The full endpoint list is in [packages/api/README.md](packages/api/README.md).
 
 | Suite | Count | Runs |
 | --- | --- | --- |
-| Unit + property (core, indexer, api, dashboard data) | 52 | `npm test` (coverage gate in CI) |
+| Unit + property (core, indexer, api, dashboard data) | 86 | `npm test` (coverage gate in CI) |
 | Reorg property test | 120 runs SQLite + 25 runs Postgres | part of `npm test` |
 | Indexer against a real anvil | 5 | `npm run test:anvil` |
 | Solidity unit, fuzz, invariant | 87 | `npm run contracts:test` |

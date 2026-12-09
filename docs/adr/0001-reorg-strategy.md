@@ -23,7 +23,8 @@ Common answers:
 
 Option 3, with option 1 available as a knob (`confirmations`).
 
-- The `blocks` table keeps `(number, hash, parent_hash, timestamp)` for the last `reorgWindow` blocks (default 64).
+- The `blocks` table keeps `(number, hash, parent_hash, timestamp)` for the last `reorgWindow + 1` blocks (default
+  64), so a reorg that replaces the whole window still finds its ancestor.
 - Before extending from `cursor` to `to`, the indexer:
   1. re-reads the stored tip's header and checks its hash is still canonical;
   2. checks that the `parentHash` of block `cursor + 1` equals the stored tip hash;
@@ -46,5 +47,5 @@ Option 3, with option 1 available as a knob (`confirmations`).
   (PGlite) always end with exactly the rows a fresh re-index of the final chain produces. The anvil suite
   (`packages/devnet/test/reorg.anvil.test.ts`) does the same against a real node.
 - One extra header read per step (the tip check). For public RPCs this is a small fraction of the `eth_getLogs` cost.
-- The window costs `reorgWindow` small rows. Deep-reorg protection is exactly as deep as the window. That is a
+- The window costs `reorgWindow + 1` small rows. Deep-reorg protection is exactly as deep as the window. That is a
   conscious, configurable limit, not an accident.
