@@ -1,0 +1,18 @@
+{
+  "name": "@chain-indexer/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vesting, staking, timelock and Merkle airdrop contracts with unit, fuzz and invariant tests (Foundry).",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test",
+    "coverage": "forge coverage --report summary --report lcov --no-match-coverage '(script|test)/'",
+    "snapshot": "forge snapshot",
+    "snapshot:check": "forge snapshot --check"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.1.0"
+  },
+  "license": "MIT",
+  "author": "Stanišić (stanisic-dev)"
+}

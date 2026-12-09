@@ -1,0 +1,20 @@
+{
+  "name": "@chain-indexer/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "REST + GraphQL read API over the indexed data, with cursor pagination and head-aware caching.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "start": "tsx src/bin/api.ts"
+  },
+  "dependencies": {
+    "@chain-indexer/core": "0.1.0",
+    "@chain-indexer/indexer": "0.1.0",
+    "graphql": "^17.1.0"
+  },
+  "license": "MIT",
+  "author": "Stanišić (stanisic-dev)"
+}

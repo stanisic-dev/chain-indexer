@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+contracts/lib
+contracts/out
+contracts/cache
+contracts/broadcast
+docs/media
+package-lock.json
+*.md
+*.sol
+tools/out/
+apps/dashboard/public/data

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+tools/out/
+*.db
+*.db-wal
+*.db-shm
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lcov.info
+.env
