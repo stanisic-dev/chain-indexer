@@ -1,6 +1,6 @@
 {
   "name": "@chain-indexer/indexer",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Reorg-safe EVM log indexer: backfill + live tail, block-hash ancestry window, pluggable decoders, SQLite or Postgres.",
   "type": "module",
@@ -16,7 +16,7 @@
     "start": "tsx src/bin/indexer.ts"
   },
   "dependencies": {
-    "@chain-indexer/core": "0.1.0",
+    "@chain-indexer/core": "1.0.0",
     "pg": "^8.23.1",
     "viem": "^2.58.10"
   },

@@ -1,6 +1,6 @@
 {
   "name": "@chain-indexer/dashboard",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,7 @@
     "preview": "vite preview --strictPort"
   },
   "dependencies": {
-    "@chain-indexer/core": "0.1.0"
+    "@chain-indexer/core": "1.0.0"
   },
   "license": "MIT",
   "author": "Stanišić (stanisic-dev)"

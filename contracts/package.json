@@ -1,6 +1,6 @@
 {
   "name": "@chain-indexer/contracts",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Vesting, staking, timelock and Merkle airdrop contracts with unit, fuzz and invariant tests (Foundry).",
   "scripts": {

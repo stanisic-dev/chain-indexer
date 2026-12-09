@@ -1,6 +1,6 @@
 {
   "name": "@chain-indexer/devnet",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Local anvil chain helpers: start/stop anvil, deploy the contract suite and a demo pool, drive a trading scenario with periodic reorgs.",
   "type": "module",
@@ -13,7 +13,7 @@
     "scenario": "tsx src/bin/scenario.ts"
   },
   "dependencies": {
-    "@chain-indexer/core": "0.1.0",
+    "@chain-indexer/core": "1.0.0",
     "viem": "^2.58.10"
   },
   "license": "MIT",

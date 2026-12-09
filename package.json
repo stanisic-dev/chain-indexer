@@ -1,7 +1,7 @@
 {
   "name": "chain-indexer",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "A reorg-safe EVM indexer with a REST + GraphQL API, a token dashboard and a tested Solidity contract suite.",
   "type": "module",
   "workspaces": [
