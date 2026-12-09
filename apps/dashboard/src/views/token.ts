@@ -1,6 +1,6 @@
 import { compact, topTraders } from "@chain-indexer/core/analytics";
 import { autoInterval, bubbleData, candles, holders, summarize, traders, whales } from "../data/derive.js";
-import { ago, intervalLabel, money, pct, price, short } from "../data/format.js";
+import { ago, intervalLabel, money, pct, price, priceShort, short } from "../data/format.js";
 import type { TokenData } from "../data/model.js";
 import { icon } from "../icons.js";
 import { esc, h, openModal, panelHead } from "../ui.js";
@@ -116,7 +116,7 @@ export class TokenView {
       <div class="stats">
         ${stat(icon.price, `Last price (${q})`, price(s.last))}
         ${stat(icon.change, "Change over range", `<span class="${s.change >= 0 ? "up" : "down"}">${pct(s.change)}</span>`)}
-        ${stat(icon.candles, "Range high / low", `${price(s.high)} / ${price(s.low)}`)}
+        ${stat(icon.candles, "Range high / low", `${priceShort(s.high)} / ${priceShort(s.low)}`)}
         ${stat(icon.volume, "Volume", money(s.volume, q))}
         ${stat(icon.swaps, "Swaps", s.swaps.toLocaleString("en-US"))}
         ${stat(icon.users, "Traders", s.traders.toLocaleString("en-US"))}
@@ -163,7 +163,7 @@ export class TokenView {
           )
           .join("")
       : `<div class="empty">${icon.info}<span>No positive balances yet.</span></div>`;
-    const top = hs.ranked.slice(0, 8);
+    const top = hs.ranked.slice(0, 10);
     const maxTop = Math.max(0.0001, top[0]?.share ?? 0);
     this.el.querySelector("#top-holders")!.innerHTML = top
       .map(

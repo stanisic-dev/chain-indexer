@@ -15,14 +15,21 @@ export function layoutBubbles(
   width: number,
   height: number,
   iterations = 260,
+  fill = 0.28,
 ): LayoutNode[] {
   const cx = width / 2;
   const cy = height / 2;
   const golden = Math.PI * (3 - Math.sqrt(5));
+  // Scale all radii together so the bubbles cover about `fill` of the box, whatever its size.
+  const area = nodes.reduce((s, n) => s + Math.PI * n.r * n.r, 0);
+  const scale = area > 0 ? Math.min(2.5, Math.max(0.5, Math.sqrt((fill * width * height) / area))) : 1;
   const out: LayoutNode[] = nodes.map((n, i) => {
-    const rad = Math.sqrt((i + 0.5) / Math.max(1, nodes.length)) * Math.min(width, height) * 0.42;
-    return { id: n.id, r: n.r, x: cx + Math.cos(i * golden) * rad, y: cy + Math.sin(i * golden) * rad };
+    const rad = Math.sqrt((i + 0.5) / Math.max(1, nodes.length)) * 0.42;
+    return { id: n.id, r: n.r * scale, x: cx + Math.cos(i * golden) * rad * width, y: cy + Math.sin(i * golden) * rad * height };
   });
+  // Gravity follows the box's aspect ratio, so a wide box gets a wide cloud instead of a circle in the middle.
+  const gx = 0.012 * Math.min(1, (height / width) ** 2);
+  const gy = 0.012 * Math.min(1, (width / height) ** 2);
   const idx = new Map(out.map((n, i) => [n.id, i]));
   const maxW = Math.max(1, ...links.map((l) => l.weight));
   const pad = 4;
@@ -46,8 +53,8 @@ export function layoutBubbles(
     }
     // Gentle pull to the centre.
     for (const n of out) {
-      n.x += (cx - n.x) * 0.012 * cool;
-      n.y += (cy - n.y) * 0.012 * cool;
+      n.x += (cx - n.x) * gx * cool;
+      n.y += (cy - n.y) * gy * cool;
     }
     // Collisions (always resolved fully, also once cooled).
     for (let i = 0; i < out.length; i++) {

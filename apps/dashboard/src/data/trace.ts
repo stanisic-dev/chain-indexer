@@ -14,6 +14,8 @@ export interface TraceFrame {
   cursor: number | null;
   rows: { transfers: number; swaps: number };
   reorgs: number;
+  /** Block headers the indexer keeps for ancestry checks. */
+  window?: number;
   stale?: number[];
   ancestor?: number;
 }

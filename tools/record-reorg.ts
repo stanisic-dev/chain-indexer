@@ -54,6 +54,7 @@ try {
       cursor: (await store.cursor()) ?? null,
       rows: { transfers: counts.transfers, swaps: counts.swaps },
       reorgs: counts.reorgs,
+      window: (await store.headers(10_000)).length,
       ...extra,
     });
   };
@@ -61,7 +62,7 @@ try {
   const indexUntilIdle = async (kind: "index" | "reindex") => {
     for (;;) {
       const r = await ix.step();
-      if (r.kind === "indexed") await frame(kind, `Indexed blocks ${r.from}–${r.to}`, `${r.logs} logs decoded into ${r.rows} rows; window headers stored; cursor → ${r.to}.`);
+      if (r.kind === "indexed") await frame(kind, r.from === r.to ? `Indexed block ${r.from}` : `Indexed blocks ${r.from}–${r.to}`, `${r.logs} logs decoded into ${r.rows} rows; window headers stored; cursor → ${r.to}.`);
       if (r.kind === "idle") return;
     }
   };

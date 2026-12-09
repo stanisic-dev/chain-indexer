@@ -180,7 +180,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tbl .r { text-align: right; }
 .table-scroll { overflow-x: auto; }
 
-.bubble-wrap { position: relative; height: clamp(320px, 40vw, 470px); }
+.bubble-wrap { position: relative; height: clamp(300px, 34vw, 430px); }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 
@@ -232,7 +232,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
 .rv-log li.current { border-color: var(--accent2); opacity: 1; }
 .rv-log li .t { font-size: 13px; }
 .rv-log li .d { font-size: 12px; color: var(--muted); }
-.rv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.rv-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
 @media (max-width: 720px) {
   .top { gap: 10px; }

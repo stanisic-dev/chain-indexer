@@ -1,4 +1,4 @@
-import { ago, short } from "../data/format.js";
+import { ago } from "../data/format.js";
 import { lanes, type Cell, type FrameKind, type Trace } from "../data/trace.js";
 import { icon } from "../icons.js";
 import { esc, h, panelHead } from "../ui.js";
@@ -182,11 +182,12 @@ export class ReorgView {
     const head = f.chain.at(-1);
     const kpi = (ico: string, k: string, v: string) => `<div class="stat"><span class="chip-ico">${ico}</span><div style="min-width:0"><div class="k">${esc(k)}</div><div class="v">${v}</div></div></div>`;
     this.el.querySelector("#rv-kpis")!.innerHTML =
-      kpi(icon.server, "Node head", head ? `${head.n} <span class="muted mono">${esc(short(head.h))}</span>` : "—") +
+      kpi(icon.server, "Node head", head ? String(head.n) : "—") +
       kpi(icon.database, "Indexer cursor", f.cursor === null ? "not started" : String(f.cursor)) +
       kpi(icon.swaps, "Swap rows", f.rows.swaps.toLocaleString("en-US")) +
       kpi(icon.users, "Transfer rows", f.rows.transfers.toLocaleString("en-US")) +
-      kpi(icon.rollback, "Reorgs handled", String(f.reorgs));
+      kpi(icon.rollback, "Reorgs handled", String(f.reorgs)) +
+      kpi(icon.blocks, "Window headers", String(f.window ?? f.stored.length));
     this.el.querySelectorAll<HTMLElement>("#rv-log li").forEach((li, i) => {
       li.classList.toggle("done", i < this.i);
       li.classList.toggle("current", i === this.i);

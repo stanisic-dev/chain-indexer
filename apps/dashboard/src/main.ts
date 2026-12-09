@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import "./styles.css";
 import { LiveSource } from "./data/live.js";
 import type { TokenData } from "./data/model.js";
@@ -12,12 +13,14 @@ type View = "token" | "reorg";
 type Source = "snapshot" | "live";
 
 const params = new URLSearchParams(location.search);
-const apiBase = params.get("api") ?? "http://localhost:8787";
+// docker compose builds the dashboard with VITE_DEFAULT_SOURCE=live and VITE_API_URL pointing at its API.
+const apiBase = params.get("api") ?? import.meta.env.VITE_API_URL ?? "http://localhost:8787";
+const defaultSource = import.meta.env.VITE_DEFAULT_SOURCE === "live" ? "live" : "snapshot";
 const main = document.getElementById("main")!;
 
 const state = {
   view: (location.hash === "#reorg" ? "reorg" : "token") as View,
-  source: (params.get("source") === "live" ? "live" : "snapshot") as Source,
+  source: ((params.get("source") ?? defaultSource) === "live" ? "live" : "snapshot") as Source,
 };
 
 let token: TokenView | undefined;
@@ -183,8 +186,8 @@ function setSource(s: Source) {
   state.source = s;
   generation = "";
   const u = new URL(location.href);
-  if (s === "live") u.searchParams.set("source", "live");
-  else u.searchParams.delete("source");
+  if (s === defaultSource) u.searchParams.delete("source");
+  else u.searchParams.set("source", s);
   history.replaceState(null, "", u);
   render();
 }

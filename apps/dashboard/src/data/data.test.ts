@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { autoInterval, bubbleData, candles, holders, summarize, traders, whales } from "./derive.js";
-import { ago, intervalLabel, money, pct, price, short, utc } from "./format.js";
+import { ago, intervalLabel, money, pct, price, priceShort, short, utc } from "./format.js";
 import { layoutBubbles, radius } from "./layout.js";
 import { LiveSource } from "./live.js";
 import type { SnapshotFile } from "./model.js";
@@ -99,6 +99,8 @@ describe("format", () => {
     expect(utc(0)).toBe("01-01 00:00");
     expect(intervalLabel(60)).toBe("1m");
     expect(intervalLabel(14_400)).toBe("4h");
+    expect(priceShort(1559.69)).toBe("1,560");
+    expect(priceShort(2.5)).toBe("2.5000");
   });
 });
 

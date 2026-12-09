@@ -31,3 +31,8 @@ export function utc(ts: number): string {
 export function intervalLabel(sec: number): string {
   return sec >= 3600 ? `${sec / 3600}h` : `${sec / 60}m`;
 }
+
+/** Like `price`, but drops the decimals above 1,000 so two prices fit one stat tile. */
+export function priceShort(p: number): string {
+  return Number.isFinite(p) && p >= 1000 ? Math.round(p).toLocaleString("en-US") : price(p);
+}
