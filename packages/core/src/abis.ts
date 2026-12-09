@@ -11,12 +11,17 @@ export const UNIV3_SWAP = parseAbiItem(
 
 /** Events emitted by the contract suite in `contracts/`. */
 export const SUITE_EVENTS = [
-  parseAbiItem("event Staked(address indexed user, uint256 amount)"),
-  parseAbiItem("event Withdrawn(address indexed user, uint256 amount)"),
-  parseAbiItem("event RewardPaid(address indexed user, uint256 reward)"),
-  parseAbiItem("event RewardAdded(uint256 reward)"),
-  parseAbiItem("event TokensReleased(address indexed beneficiary, uint256 amount)"),
+  parseAbiItem(
+    "event VestingCreated(uint256 indexed scheduleId, address indexed beneficiary, uint256 amount, uint64 start, uint64 cliff, uint64 duration, bool revocable)",
+  ),
+  parseAbiItem("event TokensReleased(uint256 indexed scheduleId, address indexed beneficiary, uint256 amount)"),
+  parseAbiItem("event VestingRevoked(uint256 indexed scheduleId, uint256 vestedAmount, uint256 unvestedReturned)"),
+  parseAbiItem("event Staked(address indexed account, uint256 amount)"),
+  parseAbiItem("event Withdrawn(address indexed account, uint256 amount)"),
+  parseAbiItem("event RewardPaid(address indexed account, uint256 reward)"),
+  parseAbiItem("event RewardAdded(uint256 reward, uint256 rewardRate, uint256 periodFinish)"),
   parseAbiItem("event Claimed(uint256 indexed index, address indexed account, uint256 amount)"),
+  parseAbiItem("event Swept(address indexed to, uint256 amount)"),
 ] as const;
 
 export const TOPIC = {
