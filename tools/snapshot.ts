@@ -89,11 +89,13 @@ const id = (x: string) => {
   return i;
 };
 const round = (x: number, d: number) => Number(x.toPrecision(d));
+// Uniswap V3 pools expose their fee tier (hundredths of a basis point): fee() = 0xddca3f43.
+const fee = pool.protocol === "uniswap-v3" ? Number(BigInt(await rpc.ethCall(pool.address, "0xddca3f43", end))) : 3000;
 const snapshot = {
   version: 1,
   chain: { id: 8453, name: "Base", explorer: "https://basescan.org" },
   source: { rpc: new URL(a.rpc!).host, takenAt: new Date().toISOString(), fromBlock: start, toBlock: end },
-  pool: { ...pool, fee: 3000 },
+  pool: { ...pool, fee },
   base: baseTok,
   quote: quoteTok,
   // [block, logIndex, timestamp, trader, sender, price, baseAmount, quoteVolume, txHash]
