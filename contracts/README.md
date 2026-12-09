@@ -15,6 +15,7 @@ every guarantee I claim has a test that tries to break it.
 | `Timelock` | OpenZeppelin `TimelockController` that administers itself (no separate admin), requires at least one non-zero proposer and a delay of at least one minute. An empty executor list means anyone may execute a ready operation. Meant to own the other contracts. |
 | `MerkleAirdrop` | Claims against a Merkle root of `(index, account, amount)` leaves, using OpenZeppelin's standard double-hashed leaf. One claim per index (bitmap). After the deadline the owner can sweep what is left, and that is the owner's only power. |
 | `mocks/MockERC20` | Freely mintable token for tests and the local demo. Not for real networks. |
+| `demo/DemoPool` | Constant-product pool for the local demo. It emits the Uniswap V3 `Swap` event, so the indexer decodes it like a real pool. Not for real networks. |
 
 All owned contracts use `Ownable2Step`, so handing ownership to the timelock (or anyone) needs an
 `acceptOwnership` call from the new owner. Token transfers go through `SafeERC20`; state-changing
