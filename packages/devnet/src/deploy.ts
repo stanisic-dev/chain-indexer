@@ -25,7 +25,7 @@ export interface Clients {
 }
 
 export function clients(url: string): Clients {
-  const pub = createPublicClient({ chain: foundry, transport: http(url) }) as PublicClient;
+  const pub = createPublicClient({ chain: foundry, transport: http(url), pollingInterval: 250 }) as PublicClient;
   return { pub, wallet: (i) => createWalletClient({ account: devAccount(i), chain: foundry, transport: http(url) }) };
 }
 
