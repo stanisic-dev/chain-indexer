@@ -16,6 +16,8 @@
 
 <img src="docs/media/hero.gif" alt="The dashboard: candles built from swaps, whale feed and bubble map, then the reorg visualiser stepping through a fork and rollback" width="900">
 
+<sub>Token page on real Base data, then the reorg visualiser replaying a fork. <a href="docs/media/hero.mp4">MP4 version</a></sub>
+
 </div>
 
 I built the first version of this inside a self-custody wallet I work on: token explorer pages, an indexer
