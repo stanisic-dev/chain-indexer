@@ -61,7 +61,7 @@ jobs:
       - name: Coverage
         working-directory: contracts
         run: forge coverage --report summary --no-match-coverage "(script|test)/"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Slither (fails on medium or high, see slither.config.json)
