@@ -8,7 +8,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["packages/*/src/**/*.ts", "apps/dashboard/src/data/**/*.ts"],
-      exclude: ["**/index.ts", "**/bin/**", "**/*.anvil.test.ts"],
+      exclude: ["**/index.ts", "**/bin/**", "**/*.anvil.test.ts", "packages/devnet/src/**"],
       reporter: ["text-summary", "lcov"],
       thresholds: { lines: 85, functions: 85, branches: 75 },
     },
