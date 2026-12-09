@@ -1,0 +1,64 @@
+{
+  "repo": "stanisic-dev/chain-indexer",
+  "labels": [
+    { "name": "indexer", "color": "0e8a16", "description": "packages/indexer: ingestion, reorgs, storage" },
+    { "name": "api", "color": "1d76db", "description": "packages/api: REST, GraphQL, caching" },
+    { "name": "dashboard", "color": "5319e7", "description": "apps/dashboard" },
+    { "name": "contracts", "color": "fbca04", "description": "Solidity suite and its tests" },
+    { "name": "devnet", "color": "c5def5", "description": "anvil helpers, scenario, docker compose" },
+    { "name": "decoder", "color": "bfd4f2", "description": "a new or changed event decoder" },
+    { "name": "reorg", "color": "d93f0b", "description": "touches fork detection or rollback" },
+    { "name": "docs", "color": "0075ca", "description": "documentation and ADRs" },
+    { "name": "ci", "color": "ededed", "description": "workflows and tooling" },
+    { "name": "good first issue", "color": "7057ff", "description": "small and well scoped" }
+  ],
+  "milestones": [
+    { "title": "v0.1.0 Core", "description": "types, ABIs, decoders, analytics" },
+    { "title": "v0.2.0 Ingestion", "description": "Db drivers, Store, JSON-RPC client, metrics" },
+    { "title": "v0.3.0 Reorgs", "description": "ancestry checks, rollback, property test" },
+    { "title": "v0.4.0 API", "description": "REST, GraphQL, pagination, cache" },
+    { "title": "v0.5.0 CLIs", "description": "indexer and API binaries" },
+    { "title": "v0.6.0 Contracts", "description": "vesting, staking, timelock, airdrop" },
+    { "title": "v0.7.0 Devnet", "description": "anvil, deploys, scenario, forks" },
+    { "title": "v0.8.0 Dashboard", "description": "token page and snapshot tool" },
+    { "title": "v0.9.0 Reorg visualiser", "description": "recorded trace and Playwright e2e" },
+    { "title": "v1.0.0 Ship", "description": "docker, CI, Pages, docs" },
+    { "title": "v1.1.0 Finality", "description": "finalized/safe tags, subscriptions, Uniswap V4" }
+  ],
+  "issues": [
+    {
+      "title": "Use finalized/safe block tags to prune the header window",
+      "milestone": "v1.1.0 Finality",
+      "labels": ["indexer", "reorg"],
+      "body": "Where the chain supports `finalized`, prune `blocks` below it instead of a fixed window, and report final vs head in `/status`. Keep `reorgWindow` as the fallback."
+    },
+    {
+      "title": "Optional eth_subscribe(\"logs\") fast path at the head",
+      "milestone": "v1.1.0 Finality",
+      "labels": ["indexer"],
+      "body": "Subscriptions lower head latency. Polling stays the source of truth for ancestry checks; a subscription log only triggers an early step."
+    },
+    {
+      "title": "Uniswap V4 Swap decoder",
+      "milestone": "v1.1.0 Finality",
+      "labels": ["decoder"],
+      "body": "PoolManager singleton, PoolId-addressed pools. Extend the pool resolver to map PoolId to currencies from Initialize events."
+    },
+    {
+      "title": "Dashboard: pool picker in live mode",
+      "milestone": "v1.1.0 Finality",
+      "labels": ["dashboard", "good first issue"],
+      "body": "Live mode shows the first pool from `/api/v1/pools`. Add a select (styled, keyboard accessible) when more than one pool is indexed."
+    },
+    {
+      "title": "Materialised 1m candles for very busy pools",
+      "labels": ["api", "indexer"],
+      "body": "Building OHLC from millions of swaps per request is wasteful. Pre-aggregate 1m candles on write; rebuild affected buckets on rollback."
+    },
+    {
+      "title": "Multi-chain: chain_id column and one process per chain",
+      "labels": ["indexer", "api"],
+      "body": "Add `chain_id` to every table and route API queries by chain. Reorg logic stays per chain."
+    }
+  ]
+}
