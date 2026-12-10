@@ -1,3 +1,14 @@
+<!-- chain-indexer · README styled per stanisic-dev README-STYLE.md -->
+<p align="center">
+  <a href="https://stanisic-dev.github.io/chain-indexer/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/media/banner-light.png">
+      <img alt="chain-indexer — Reorg-safe EVM indexer + Solidity suite" src="docs/media/banner-dark.png" width="100%">
+    </picture>
+  </a>
+</p>
+
 <div align="center">
 
 # chain-indexer
@@ -12,7 +23,9 @@
 ![SQLite | Postgres](https://img.shields.io/badge/storage-SQLite%20%7C%20Postgres-336791)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-[Live demo](https://stanisic-dev.github.io/chain-indexer/) · [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/adr/) · [Contracts](contracts/README.md)
+<a href="https://stanisic-dev.github.io/chain-indexer/"><img alt="Open the live demo" src="https://img.shields.io/badge/%E2%96%B6%20%20Live%20demo-stanisic--dev.github.io%2Fchain--indexer-ff5a1f?style=for-the-badge"></a>
+
+[Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/adr/) · [Contracts](contracts/README.md)
 
 <img src="docs/media/hero.gif" alt="The dashboard: candles built from swaps, whale feed and bubble map, then the reorg visualiser stepping through a fork and rollback" width="900">
 
@@ -151,6 +164,21 @@ The full endpoint list is in [packages/api/README.md](packages/api/README.md).
 - [Decision records](docs/adr/): reorgs, storage, decoders, why not The Graph, invariants, demo data.
 - [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
 
+## Roadmap
+
+What is planned next is in [ROADMAP.md](ROADMAP.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are welcome. Please keep changes small and run the tests before opening a PR; a bug report with a failing input is the most useful thing you can send me.
+
 ## License
 
 MIT © Stanišić (stanisic-dev)
+
+---
+
+<p align="center">
+  <a href="https://github.com/stanisic-dev"><img alt="stanisic-dev" src="docs/media/banner-mark.svg" width="28" height="28"></a><br>
+  <sub>Part of the <a href="https://github.com/stanisic-dev"><b>stanisic-dev</b></a> portfolio · built by Stanišić in Belgrade · <a href="mailto:stanisic.dev@gmail.com">stanisic.dev@gmail.com</a></sub>
+</p>
