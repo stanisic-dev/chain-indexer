@@ -35,7 +35,9 @@ jobs:
           v="${GITHUB_REF_NAME#v}"
           awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
           test -s notes.md || echo "Release $GITHUB_REF_NAME" > notes.md
+      - name: SHA256SUMS
+        run: sha256sum dashboard-*.tar.gz contracts-out-*.tar.gz | tee SHA256SUMS.txt
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md dashboard-*.tar.gz contracts-out-*.tar.gz
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md dashboard-*.tar.gz contracts-out-*.tar.gz SHA256SUMS.txt
