@@ -1,11 +1,8 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule: { interval: weekly }
-    groups:
-      dev-tooling:
-        dependency-type: development
+  # Only GitHub Actions, once a month. Library bumps are done by hand together
+  # with the lockfile and a full CI run, so they never land half-tested.
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    open-pull-requests-limit: 3
