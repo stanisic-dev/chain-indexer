@@ -26,7 +26,7 @@ the contracts look the way they do:
 Tooling around them:
 
 - `forge coverage` is at 100 % lines and branches for `src/`.
-- `forge snapshot --check` keeps gas changes visible in review.
+- `forge snapshot --check` (deterministic tests; fuzz and invariant gas are input-dependent averages) keeps gas changes visible in review.
 - Slither runs in CI. There are no high or medium findings; the remaining low ones (timestamp comparisons, which are
   inherent to vesting and reward periods) are listed with a reason in `contracts/SLITHER.md`.
 

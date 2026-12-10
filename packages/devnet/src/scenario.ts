@@ -65,7 +65,12 @@ export class Scenario {
     const x = this.r();
     if (x < 0.72) {
       const call = this.swapCall(t);
-      await this.c.wallet(t).sendTransaction({ account: devAccount(t), chain: null, to: call.to, data: call.data });
+      const hash = await this.c
+        .wallet(t)
+        .sendTransaction({ account: devAccount(t), chain: null, to: call.to, data: call.data });
+      // Automine answers with the hash before the block exists; without the receipt the last swap of a burst can
+      // land after the caller has already read the head (the anvil reorg test saw exactly that on CI).
+      await this.c.pub.waitForTransactionReceipt({ hash });
       return "swap";
     }
     if (x < 0.9) {

@@ -60,7 +60,9 @@ jobs:
         run: |
           forge build --sizes
           forge test -vv
-          forge snapshot --check
+          # Fuzz and invariant gas are averages over generated inputs and differ between machines;
+          # the deterministic tests pin the gas of every contract path exactly.
+          forge snapshot --check --no-match-test "^(testFuzz|invariant)"
       - name: Coverage
         working-directory: contracts
         run: forge coverage --report summary --no-match-coverage "(script|test)/"
